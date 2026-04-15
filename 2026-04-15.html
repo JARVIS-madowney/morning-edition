@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Edition - April 15, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 18px; }
+  body { font-family: 'Inter', sans-serif; color: #1a1a1a; background: #f5f0eb; }
+
+  .masthead {
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #1a1a1a;
+    color: #f5f0eb;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 40%, rgba(200,160,120,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 60%, rgba(120,140,200,0.1) 0%, transparent 50%);
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  @keyframes drift {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(-5%, 3%) rotate(2deg); }
+  }
+  .masthead-content { position: relative; z-index: 1; }
+  .masthead h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+  }
+  .masthead .dateline {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 1rem;
+  }
+  .masthead .subtitle {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0.5;
+    margin-top: 0.5rem;
+  }
+
+  .spread {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(3rem, 8vw, 8rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .spread .numeral {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.08;
+    position: absolute;
+    pointer-events: none;
+  }
+  .spread .category {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .spread h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    max-width: 20ch;
+  }
+  .spread .body {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.7;
+    max-width: 60ch;
+    font-weight: 400;
+  }
+  .spread .meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 2rem;
+    opacity: 0.6;
+  }
+  .spread .meta a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .spread .flag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ---- SPREAD 1: HERO ---- */
+  .spread-1 {
+    background: linear-gradient(135deg, #0f0a1e 0%, #1a0f3c 40%, #2d1b69 100%);
+    color: #f0ecff;
+    min-height: 110vh;
+  }
+  .spread-1 .numeral {
+    font-size: clamp(20rem, 50vw, 60rem);
+    top: -10%;
+    right: -5%;
+    color: #a78bfa;
+    opacity: 0.06;
+  }
+  .spread-1 .category { color: #a78bfa; }
+  .spread-1 h2 { font-size: clamp(2.8rem, 6vw, 5.5rem); }
+  .spread-1 .flag {
+    background: #a78bfa;
+    color: #0f0a1e;
+  }
+  .spread-1 .body { opacity: 0.85; }
+
+  /* ---- SPREAD 2: DARK MIDNIGHT ---- */
+  .spread-2 {
+    background: #0d0d0d;
+    color: #e8e8e8;
+  }
+  .spread-2 .numeral {
+    font-size: clamp(18rem, 45vw, 55rem);
+    bottom: -15%;
+    left: -5%;
+    color: #ff3333;
+    opacity: 0.05;
+  }
+  .spread-2 .category { color: #ff4444; }
+  .spread-2 h2 { color: #ffffff; }
+  .spread-2 .body { opacity: 0.75; }
+
+  /* ---- SPREAD 3: ROSE ALERT STAMP ---- */
+  .spread-3 {
+    background: #fff0f0;
+    color: #2d0a0a;
+  }
+  .spread-3 .numeral {
+    font-size: clamp(20rem, 50vw, 60rem);
+    top: 5%;
+    right: -8%;
+    color: #cc0000;
+    opacity: 0.04;
+  }
+  .spread-3 .category { color: #cc0000; }
+  .spread-3 h2 { color: #660000; }
+  .spread-3 .stamp {
+    position: absolute;
+    top: 15%;
+    right: 8%;
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    color: rgba(200,0,0,0.08);
+    transform: rotate(12deg);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    pointer-events: none;
+  }
+
+  /* ---- SPREAD 4: BRIGHT CHROME ---- */
+  .spread-4 {
+    background: linear-gradient(160deg, #e8f5e9 0%, #f1f8e9 50%, #fffde7 100%);
+    color: #1a2e1a;
+  }
+  .spread-4 .numeral {
+    font-size: clamp(18rem, 45vw, 55rem);
+    top: -5%;
+    left: -3%;
+    color: #2e7d32;
+    opacity: 0.05;
+  }
+  .spread-4 .category { color: #2e7d32; }
+  .spread-4 h2 { color: #1b5e20; }
+  .spread-4 .flag {
+    background: #2e7d32;
+    color: #fff;
+  }
+
+  /* ---- SPREAD 5: PROTEST BOLD ---- */
+  .spread-5 {
+    background: #fafafa;
+    color: #1a1a1a;
+    border-top: 12px solid #1a1a1a;
+    border-bottom: 12px solid #1a1a1a;
+  }
+  .spread-5 .numeral {
+    font-size: clamp(22rem, 55vw, 65rem);
+    bottom: -20%;
+    right: -5%;
+    color: #1a1a1a;
+    opacity: 0.03;
+  }
+  .spread-5 .category { color: #d84315; }
+  .spread-5 h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
+  /* ---- SPREAD 6: WARM VINYL ---- */
+  .spread-6 {
+    background: linear-gradient(170deg, #3e2723 0%, #4e342e 50%, #5d4037 100%);
+    color: #ffe0b2;
+  }
+  .spread-6 .numeral {
+    font-size: clamp(18rem, 45vw, 55rem);
+    top: -10%;
+    right: -5%;
+    color: #ffcc80;
+    opacity: 0.06;
+  }
+  .spread-6 .category { color: #ffab40; }
+  .spread-6 h2 { color: #fff8e1; }
+  .spread-6 .body { opacity: 0.8; }
+
+  /* ---- SPREAD 7: TERMINAL ---- */
+  .spread-7 {
+    background: #0a1a0a;
+    color: #33ff33;
+    font-family: 'Inter', monospace;
+  }
+  .spread-7 .numeral {
+    font-size: clamp(18rem, 45vw, 55rem);
+    bottom: -15%;
+    left: -5%;
+    color: #33ff33;
+    opacity: 0.04;
+  }
+  .spread-7 .category {
+    color: #33ff33;
+    opacity: 0.6;
+  }
+  .spread-7 .category::before { content: '$ '; }
+  .spread-7 h2 {
+    font-family: 'Inter', monospace;
+    font-weight: 700;
+    color: #66ff66;
+  }
+  .spread-7 .body {
+    color: #aaffaa;
+    opacity: 0.8;
+  }
+  .spread-7 .flag {
+    background: #33ff33;
+    color: #0a1a0a;
+  }
+
+  /* ---- SPREAD 8: FINE ART GALLERY ---- */
+  .spread-8 {
+    background: #faf8f5;
+    color: #2c2c2c;
+    text-align: center;
+    align-items: center;
+  }
+  .spread-8 .numeral {
+    font-size: clamp(20rem, 50vw, 60rem);
+    top: -5%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #8d6e63;
+    opacity: 0.04;
+  }
+  .spread-8 .category {
+    color: #8d6e63;
+    letter-spacing: 0.4em;
+  }
+  .spread-8 h2 {
+    font-style: italic;
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .spread-8 .body {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  /* ---- SPREAD 9: COSMIC ---- */
+  .spread-9 {
+    background: linear-gradient(180deg, #0d1b2a 0%, #1b2838 40%, #1a1a2e 100%);
+    color: #ccd6f6;
+  }
+  .spread-9 .numeral {
+    font-size: clamp(18rem, 45vw, 55rem);
+    top: -10%;
+    right: -3%;
+    color: #64ffda;
+    opacity: 0.05;
+  }
+  .spread-9 .category { color: #64ffda; }
+  .spread-9 h2 { color: #e6f1ff; }
+  .spread-9 .body { opacity: 0.75; }
+
+  /* ---- SPREAD 10: BIG STAT FINISH ---- */
+  .spread-10 {
+    background: linear-gradient(135deg, #ff6f00 0%, #ff8f00 50%, #ffa000 100%);
+    color: #1a0a00;
+    text-align: center;
+    align-items: center;
+  }
+  .spread-10 .numeral {
+    font-size: clamp(22rem, 55vw, 65rem);
+    top: -15%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    opacity: 0.07;
+  }
+  .spread-10 .category { color: rgba(0,0,0,0.5); }
+  .spread-10 h2 {
+    color: #fff;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    max-width: 18ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .spread-10 .big-stat {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.2);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .spread-10 .body {
+    color: rgba(0,0,0,0.7);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ---- COLOPHON ---- */
+  .colophon {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: #1a1a1a;
+    color: #666;
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+  }
+  .colophon a { color: #999; }
+
+  /* ---- TOC ---- */
+  .toc {
+    padding: clamp(3rem, 6vw, 6rem);
+    background: #f5f0eb;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .toc h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    letter-spacing: -0.02em;
+  }
+  .toc-item {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.2s;
+  }
+  .toc-item:hover { background: rgba(0,0,0,0.03); }
+  .toc-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 800;
+    opacity: 0.25;
+    min-width: 2.5rem;
+  }
+  .toc-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .toc-tag {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    background: #a78bfa;
+    color: #fff;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  /* ---- DROP CAP (Spread 5) ---- */
+  .drop-cap::first-letter {
+    font-family: 'Fraunces', serif;
+    float: left;
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 0.8;
+    margin-right: 0.15em;
+    margin-top: 0.1em;
+    color: #d84315;
+  }
+
+  @media (max-width: 768px) {
+    .spread { padding: clamp(2rem, 6vw, 4rem); }
+    .spread h2 { max-width: 100%; }
+    .stamp { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-content">
+    <h1>Morning Edition</h1>
+    <div class="dateline">Tuesday, April 15, 2026</div>
+    <div class="subtitle">10 stories, curated from Hacker News</div>
+  </div>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<nav class="toc">
+  <h2>Today's Reads</h2>
+  <a class="toc-item" href="#s1"><span class="toc-num">01</span><span class="toc-title">Claude Code Routines</span><span class="toc-tag">Applies to You</span></a>
+  <a class="toc-item" href="#s2"><span class="toc-num">02</span><span class="toc-title">Stop Flock: The Fight Against AI Surveillance Cameras</span></a>
+  <a class="toc-item" href="#s3"><span class="toc-num">03</span><span class="toc-title">Fiverr Left Customer Files Public and Searchable</span></a>
+  <a class="toc-item" href="#s4"><span class="toc-num">04</span><span class="toc-title">Turn Your Best AI Prompts Into One-Click Chrome Tools</span><span class="toc-tag">Applies to You</span></a>
+  <a class="toc-item" href="#s5"><span class="toc-num">05</span><span class="toc-title">The Dangers of California's Legislation to Censor 3D Printing</span></a>
+  <a class="toc-item" href="#s6"><span class="toc-num">06</span><span class="toc-title">Rare Concert Recordings Land on the Internet Archive</span></a>
+  <a class="toc-item" href="#s7"><span class="toc-num">07</span><span class="toc-title">My AI-Assisted Workflow</span><span class="toc-tag">Applies to You</span></a>
+  <a class="toc-item" href="#s8"><span class="toc-num">08</span><span class="toc-title">Picasso's Guernica in Gigapixel</span></a>
+  <a class="toc-item" href="#s9"><span class="toc-num">09</span><span class="toc-title">Let's Talk Space Toilets</span></a>
+  <a class="toc-item" href="#s10"><span class="toc-num">10</span><span class="toc-title">Google Gemma 4 Runs Natively on iPhone</span></a>
+</nav>
+
+<!-- SPREAD 1: HERO - Claude Code Routines -->
+<section class="spread spread-1" id="s1">
+  <div class="numeral">1</div>
+  <span class="flag">Directly Applies to You</span>
+  <div class="category">AI Tools</div>
+  <h2>Claude Code Routines: Put Your AI Dev Tool on Autopilot</h2>
+  <div class="body">
+    <p>Anthropic just shipped Routines for Claude Code, and this one's built for you. Define a prompt, connect your repos and MCP integrations, then attach triggers: scheduled (cron), API webhooks, or GitHub events. They run on Anthropic's cloud infrastructure, so they keep working when your laptop is closed.</p>
+    <p style="margin-top:1rem;">Think: nightly backlog grooming that reads new issues and labels them, automatic PR reviews using your team's actual checklist, deploy verification that runs smoke tests and posts go/no-go to Slack, or docs-drift detection that catches stale API references. You can manage them via the CLI with <code style="background:rgba(255,255,255,0.1);padding:0.2em 0.5em;border-radius:3px">/schedule</code> or the web at claude.ai/code/routines.</p>
+    <p style="margin-top:1rem;">This is exactly the kind of infrastructure-level AI automation that turns a power user into a one-person ops team. <strong>613 points, 357 comments.</strong></p>
+  </div>
+  <div class="meta"><a href="https://code.claude.com/docs/en/routines" target="_blank">code.claude.com/docs/en/routines</a> &middot; <a href="https://news.ycombinator.com/item?id=47768133" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 2: DARK MIDNIGHT - Stop Flock -->
+<section class="spread spread-2" id="s2">
+  <div class="numeral">2</div>
+  <div class="category">Privacy &amp; Surveillance</div>
+  <h2>Stop Flock: AI Cameras That Track More Than License Plates</h2>
+  <div class="body">
+    <p>Flock Safety's AI-powered surveillance cameras are spreading across U.S. law enforcement networks, and they go far beyond reading plates. These systems analyze vehicle color, damage patterns, bumper stickers, and movement across a nationwide network, all without warrants.</p>
+    <p style="margin-top:1rem;">The Stop Flock campaign makes the case that this is mass surveillance infrastructure being built in plain sight, with unproven crime-reduction benefits and real discriminatory policing risks. The HN thread exploded: <strong>679 points, 176 comments</strong> debating the line between public safety technology and civil liberties erosion.</p>
+  </div>
+  <div class="meta"><a href="https://stopflock.com" target="_blank">stopflock.com</a> &middot; <a href="https://news.ycombinator.com/item?id=47772012" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 3: ROSE ALERT - Fiverr -->
+<section class="spread spread-3" id="s3">
+  <div class="numeral">3</div>
+  <div class="stamp">Breach</div>
+  <div class="category">Security</div>
+  <h2>Fiverr Left Customer Files Public and Searchable on Google</h2>
+  <div class="body">
+    <p>A security researcher discovered that Fiverr was storing customer-uploaded files via Cloudinary with public, permanent, unsigned URLs. Hundreds of files containing PII were already indexed by Google. The platform had no signed or expiring URLs in place for sensitive documents.</p>
+    <p style="margin-top:1rem;">After 40 days with no response from Fiverr's security team, the researcher went public. The HN community piled on: <strong>665 points, 163 comments</strong>. A masterclass in why "security through obscurity" and unsecured cloud storage remain the low-hanging fruit of data breaches.</p>
+  </div>
+  <div class="meta"><a href="https://news.ycombinator.com/item?id=47769796" target="_blank">HN Discussion (Tell HN)</a></div>
+</section>
+
+<!-- SPREAD 4: BRIGHT CHROME - Chrome Skills -->
+<section class="spread spread-4" id="s4">
+  <div class="numeral">4</div>
+  <span class="flag">Directly Applies to You</span>
+  <div class="category">AI Tools</div>
+  <h2>Turn Your Best AI Prompts Into One-Click Tools in Chrome</h2>
+  <div class="body">
+    <p>Google just launched "Skills" in Chrome: save your go-to AI prompts as reusable one-click tools. Type "/" in Gemini's browser interface, pick a saved skill, and run it against whatever tab you're viewing. Recipe conversions, product comparisons, document analysis, competitive research, whatever you prompt repeatedly.</p>
+    <p style="margin-top:1rem;">This is the browser-native version of what power users have been duct-taping together with bookmarklets and extension chains. If you're doing repetitive AI-assisted analysis across tabs, this removes friction. <strong>164 points, 82 comments.</strong></p>
+  </div>
+  <div class="meta"><a href="https://blog.google/products-and-platforms/products/chrome/skills-in-chrome/" target="_blank">blog.google</a> &middot; <a href="https://news.ycombinator.com/item?id=47768339" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 5: PROTEST BOLD - EFF 3D Printing -->
+<section class="spread spread-5" id="s5">
+  <div class="numeral">5</div>
+  <div class="category">Digital Rights</div>
+  <h2>California Wants to Put Censorware on Every 3D Printer</h2>
+  <div class="body drop-cap">
+    <p>California's A.B. 2047 would mandate filtering software on all 3D printers sold in the state, blocking the production of firearm parts. Disabling it would be a crime. The EFF's analysis cuts past the gun debate to the infrastructure problem: this creates a manufacturer-controlled chokepoint that will inevitably expand beyond its stated purpose.</p>
+    <p style="margin-top:1rem;">Think printer DRM, but for physical objects. Smaller manufacturers get priced out of compliance, market concentration increases, and the template is set for blocking whatever else becomes politically inconvenient to fabricate. <strong>404 points, 367 comments</strong> of heated debate.</p>
+  </div>
+  <div class="meta"><a href="https://www.eff.org/deeplinks/2026/04/dangers-californias-legislation-censor-3d-printing" target="_blank">eff.org</a> &middot; <a href="https://news.ycombinator.com/item?id=47759420" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 6: WARM VINYL - Concert Recordings -->
+<section class="spread spread-6" id="s6">
+  <div class="numeral">6</div>
+  <div class="category">Culture &amp; Preservation</div>
+  <h2>Thousands of Rare Concert Recordings Land on the Internet Archive</h2>
+  <div class="body">
+    <p>A massive trove of rare live recordings has been uploaded to the Internet Archive, making previously inaccessible concert performances freely available for streaming and download. We're talking about recordings that existed only in collectors' closets and tape-trading circles.</p>
+    <p style="margin-top:1rem;">In an era of algorithmic playlists and rights-holder takedowns, this is a reminder that digital preservation is an act of cultural defiance. The Archive continues to be one of the internet's most important institutions. <strong>648 points, 188 comments.</strong></p>
+  </div>
+  <div class="meta"><a href="https://techcrorch.com/2026/04/13/thousands-of-rare-concert-recordings-are-landing-on-the-internet-archive-listen-now/" target="_blank">techcrorch.com</a> &middot; <a href="https://news.ycombinator.com/item?id=47758870" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 7: TERMINAL - AI-Assisted Workflow -->
+<section class="spread spread-7" id="s7">
+  <div class="numeral">7</div>
+  <span class="flag">Directly Applies to You</span>
+  <div class="category">ai-workflow</div>
+  <h2>The Real Work Happens Before the Coding Starts</h2>
+  <div class="body">
+    <p>Developer Matteo Barbero published a structured seven-step AI-assisted workflow that flips the script on how most people use AI for coding. The sequence: free-form planning, PRD creation, issue breakdown via vertical slices, task decomposition, code implementation, multi-pass code review, cross-cutting audits.</p>
+    <p style="margin-top:1rem;">The key insight: AI excels at implementation, not problem definition. If you skip the explicit thinking-through-writing phase and jump straight to "AI, build me this," you end up with maintenance nightmares. Reserve human judgment for architecture; delegate pattern-heavy tasks like PRD generation, issue creation, and code review to AI. <strong>35 points, 19 comments.</strong></p>
+  </div>
+  <div class="meta"><a href="https://www.maiobarbero.dev/articles/ai-assisted-workflow/" target="_blank">maiobarbero.dev</a> &middot; <a href="https://news.ycombinator.com/item?id=47775653" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 8: FINE ART GALLERY - Guernica -->
+<section class="spread spread-8" id="s8">
+  <div class="numeral">8</div>
+  <div class="category">Art &amp; Technology</div>
+  <h2>Picasso's Guernica, Every Brushstroke Visible</h2>
+  <div class="body">
+    <p>The Museo Reina Sof&iacute;a has published a gigapixel scan of Picasso's <em>Guernica</em>, letting you zoom into individual brushstrokes, see the texture of the canvas, and explore details invisible to museum visitors standing behind the barrier rope.</p>
+    <p style="margin-top:1rem;">This is what creative technology should do: make masterworks more accessible, not replace them. Navigate the full 3.49 &times; 7.76 meter canvas at a resolution that reveals the painting's material reality, the layering, the corrections, the physical decisions Picasso made in real time. <strong>138 points, 39 comments.</strong></p>
+  </div>
+  <div class="meta"><a href="https://guernica.museoreinasofia.es/gigapixel/" target="_blank">guernica.museoreinasofia.es</a> &middot; <a href="https://news.ycombinator.com/item?id=47728662" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 9: COSMIC - Space Toilets -->
+<section class="spread spread-9" id="s9">
+  <div class="numeral">9</div>
+  <div class="category">Weird Science</div>
+  <h2>Let's Talk Space Toilets</h2>
+  <div class="body">
+    <p>Maciej Ceglowski (of Pinboard fame) wrote the definitive essay on humanity's most unglamorous engineering challenge: going to the bathroom in space. From early astronauts who simply held it for days, to the complex air-suction systems that replace gravity's three critical services (positioning, waste separation, odor control).</p>
+    <p style="margin-top:1rem;">The real kicker is Mars: a 700-day surface stay generates three to four tons of highly toxic waste, and life support systems need to keep running during the two-year orbital wait between crew departures. Nobody talks about this at space conferences. <strong>183 points, 50 comments.</strong></p>
+  </div>
+  <div class="meta"><a href="https://mceglowski.substack.com/p/lets-talk-space-toilets" target="_blank">mceglowski.substack.com</a> &middot; <a href="https://news.ycombinator.com/item?id=47732535" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- SPREAD 10: BIG STAT FINISH - Gemma 4 -->
+<section class="spread spread-10" id="s10">
+  <div class="numeral">10</div>
+  <div class="category">On-Device AI</div>
+  <div class="big-stat">100%</div>
+  <h2>Offline. On Your iPhone.</h2>
+  <div class="body">
+    <p>Google's Gemma 4 now runs natively on iPhone with full offline inference. No cloud round-trip, no API calls, no data leaving your device. This is the trajectory that matters: capable models shrinking to fit in your pocket, running on hardware you already own.</p>
+    <p style="margin-top:1rem;">For privacy-conscious users and anyone building mobile AI experiences, this is the proof point that local-first AI isn't a compromise, it's a feature. <strong>17 points and climbing.</strong></p>
+  </div>
+  <div class="meta"><a href="https://www.gizmoweek.com/gemma-4-runs-iphone/" target="_blank">gizmoweek.com</a> &middot; <a href="https://news.ycombinator.com/item?id=47774971" target="_blank">HN Discussion</a></div>
+</section>
+
+<!-- COLOPHON -->
+<footer class="colophon">
+  <p>Morning Edition &middot; April 15, 2026 &middot; Curated by Pepper from Hacker News</p>
+  <p style="margin-top:0.5rem;">Stories selected for: AI tools, creative software, dev tools, privacy, weird science, and actionable reads.</p>
+</footer>
+
+</body>
+</html>
